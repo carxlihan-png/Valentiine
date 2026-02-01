@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    max-width: 90%;
+  }
+
+  h1 {
+    font-size: 22px;
+    color: #ff4d88;
+  }
+
+  .buttons {
+    margin-top: 25px;
+    position: relative;
+    height: 140px;
+  }
+
+  button {
+    padding: 12px 22px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+  }
+
+  #yes {
+    background: #ff4d88;
+    color: white;
+  }
+
+  #no {
+    position: absolute;
+    background: #ccc;
+    transform-origin: center;
+  }
+
+  .warning {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .yay h1 {
+    font-size: 20px;
+    color: #ff2f73;
+  }
+
+  video {
+    margin-top: 20px;
+    max-width: 100%;
+    border-radius: 14px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="question">
+  <h1>nooni will you be my valentine and let me win every fights</h1>
+
+  <div class="buttons">
+    <button id="yes">Yes 😇</button>
+    <button id="no">No 😈</button>
+  </div>
+
+  <div class="warning">don’t you dare try to click on no</div>
+</div>
+
+<div class="card yay hidden" id="yay">
+  <h1>mmmmmmmmmmmmmmmmwwwwwuuuuuuaaaaahhhhhhhh</h1>
+
+  <video id="loveVideo" autoplay loop playsinline muted>
+    <source src="VID_20260201124720.mp4" type="video/mp4">
+  </video>
+
+  <audio id="song" src="apna_bana_le.mp3" loop></audio>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const question = document.getElementById("question");
+  const yay = document.getElementById("yay");
+  const song = document.getElementById("song");
+
+  let scale = 1;
+
+  function moveAndShrinkNo() {
+    const x = Math.random() * 220 - 110;
+    const y = Math.random() * 120 - 60;
+
+    scale -= 0.08;
+    if (scale < 0.35) scale = 0.35;
+
+    noBtn.style.transform =
+      `translate(${x}px, ${y}px) scale(${scale})`;
+
+    if (navigator.vibrate) {
+      navigator.vibrate(120);
+    }
+  }
+
+  // Desktop
+  noBtn.addEventListener("mouseenter", moveAndShrinkNo);
+
+  // Mobile
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveAndShrinkNo();
+  });
+
+  noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    moveAndShrinkNo();
+  });
+
+  yesBtn.addEventListener("click", () => {
+    question.classList.add("hidden");
+    yay.classList.remove("hidden");
+    song.play();
+  });
+</script>
+
+</body>
+</html>
